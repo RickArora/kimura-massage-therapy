@@ -1,16 +1,19 @@
 import {readFileSync} from 'node:fs';
 import vm from 'node:vm';
 import assert from 'node:assert/strict';
-function analytics(host) {
+function analytics(host, variant = null, now = '2026-12-12T17:00:00Z') {
  const listeners = {}, events = [];
+ const stored = new Map([['kimura-december-2026-variant',variant]]);
+ const sessionStorage = {getItem:key=>stored.get(key),setItem:(key,value)=>stored.set(key,value)};
+ class TestDate extends Date { static now() { return Date.parse(now); } }
  const window = {location:{hostname:host,pathname:'/',href:`https://${host}/`},dataLayer:[],gtag:(...args)=>events.push(args)};
  const document = {querySelector:()=>true,querySelectorAll:()=>[],addEventListener:(type,fn)=>listeners[type]=fn};
- vm.runInNewContext(readFileSync('assets/analytics.js','utf8'),{window,document,URL});
+ vm.runInNewContext(readFileSync('assets/analytics.js','utf8'),{window,document,URL,sessionStorage,Date:TestDate});
  function click(href) {
   const link={href,textContent:'Book',getAttribute:()=>null,closest:()=>null};
   listeners.click({target:{closest:()=>link}});
  }
- return {events,click,trackVideo:window.trackVideoEngagement};
+ return {events,click,trackVideo:window.trackVideoEngagement,trackExperiment:window.trackDecemberExperiment};
 }
 const production=analytics('kimuramassage.com');
 production.click('https://kimuramassage.noterro.com/book-online/service/314303/Initial-Appointment-first-time-clients-only');
@@ -30,6 +33,20 @@ preview.click('https://kimuramassage.noterro.com/book-online/service/314303/init
 assert.equal(preview.events.length,0);
 preview.trackVideo('video_start',{video_duration:15});
 assert.equal(preview.events.length,0);
+const bookingLink = 'https://kimuramassage.noterro.com/book-online/service/314303/Initial-Appointment-first-time-clients-only';
+for (const variant of ['banner','popup']) {
+ const participant = analytics('kimuramassage.com',variant);
+ participant.trackExperiment('assigned');
+ participant.trackExperiment('assigned');
+ participant.click(bookingLink);
+ participant.click(bookingLink);
+ const experimentEvents = participant.events.filter(event=>event[1].startsWith('december_'));
+ assert.deepEqual(experimentEvents.map(event=>event[1]),[`december_${variant}_assigned`,`december_${variant}_booking_click`]);
+ assert(experimentEvents.every(event=>event[2].send_to==='G-MTQK49YP14'));
+}
+const expired = analytics('kimuramassage.com','banner','2027-01-01T05:00:00Z');
+expired.click(bookingLink);
+assert(!expired.events.some(event=>event[1].startsWith('december_')));
 function booking(saved = null, fixedFirst = false, blockedStorage = false) {
  const fields = Object.fromEntries(['#km-rate','#km-rate-context','#km-inclusions'].map(id=>[id,{}]));
  const buttons=['first','return'].map(visit=>({dataset:{visit},setAttribute(k,v){this[k]=v;},addEventListener(type,fn){this.click=fn;}}));

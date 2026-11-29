@@ -2,6 +2,7 @@ export const initialBooking = 'https://kimuramassage.noterro.com/book-online/ser
 export const returningBooking = 'https://kimuramassage.noterro.com/book-online/service/314304/Follow-up-Appointment';
 export const release = '20261008-mobile-conversion';
 export const bookingRelease = '20261129-december';
+export const decemberExperimentRelease = '20261129-december-test';
 
 export function siteHeader(prefix = './') {
   return `<header class="site-header">
