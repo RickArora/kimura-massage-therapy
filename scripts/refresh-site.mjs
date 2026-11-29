@@ -1,7 +1,7 @@
 import {readFileSync, writeFileSync, readdirSync} from 'node:fs';
 import {dirname} from 'node:path';
 import {fileURLToPath} from 'node:url';
-import {siteHeader, siteFooter, bookingDock, initialBooking, release} from './site-shell.mjs';
+import {siteHeader, siteFooter, bookingDock, initialBooking, release, bookingRelease} from './site-shell.mjs';
 
 function removeDiv(html, className) {
   const startPattern = new RegExp(`<div\\b[^>]*class="[^"\\n]*\\b${className}\\b[^"\\n]*"[^>]*>`, 'i');
@@ -26,7 +26,6 @@ export function refreshHtml(source, file) {
   let html = source.replaceAll('kimuramassage.' + 'ca', 'kimuramassage.com');
   html = html.replace(/\$70(?!\d)/g, '$80').replace(/(<sup>\$<\/sup>)70\b/g, (_, symbol) => symbol + '80');
   html = html.replaceAll('"Mississauga""', '"Mississauga"');
-  html = html.replace(/Save 10%/g, 'Save $11');
   html = html.replace(/Same-day appointments available today/gi, 'Check current appointment availability');
   html = html.replace(/Same-day appointments available(?!\s+(?:most|when|if|subject))/gi, 'Same-day appointments may be available');
   html = html.replace(/Same-day availability most days/gi, 'Check the booking calendar for availability');
@@ -55,7 +54,7 @@ export function refreshHtml(source, file) {
   if (!html.includes('assets/analytics.js')) html = html.replace('</head>', `<script src="${prefix}assets/analytics.js?v=${release}" defer></script>\n</head>`);
   html = html.replace(/<script\b[^>]*src="[^"]*assets\/(?:home|booking)\.js[^"\n]*"[^>]*>\s*<\/script>/gi, '');
   html = html.replace(/(href="[^"\n]*assets\/home\.css)(?:\?[^"\n]*)?"/g, `$1?v=${release}"`);
-  html = html.replace('</head>', `<script src="${prefix}assets/booking.js?v=${release}" defer></script><script src="${prefix}assets/intro-popup.js?v=${release}" defer></script><link rel="stylesheet" href="${prefix}assets/site.css?v=${release}"><script src="${prefix}assets/site.js?v=${release}" defer></script>\n</head>`);
+  html = html.replace('</head>', `<script src="${prefix}assets/booking.js?v=${bookingRelease}" defer></script><script src="${prefix}assets/intro-popup.js?v=${bookingRelease}" defer></script><link rel="stylesheet" href="${prefix}assets/site.css?v=${release}"><script src="${prefix}assets/site.js?v=${release}" defer></script>\n</head>`);
   html = html.replace('</body>', bookingDock() + '\n</body>');
   if (file === 'blog/index.html' && !html.includes('id="guide-search"')) {
     html = html.replace('<section class="blog-listing">', `<section class="guide-search"><div class="container"><label for="guide-search">Find a guide by topic or occupation</label><input id="guide-search" type="search" placeholder="Try neck tension, insurance, or software developer" autocomplete="off" aria-describedby="guide-search-status"><p id="guide-search-status" role="status" aria-live="polite">Browse by topic below, or search for a specific concern or occupation.</p></div></section>\n<section class="blog-listing">`);

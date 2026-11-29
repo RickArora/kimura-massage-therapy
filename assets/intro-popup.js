@@ -1,8 +1,13 @@
 (() => {
   'use strict';
 
-  const dismissedKey = 'kimura-booking-popup-dismissed';
+  // January 1 at midnight in Brampton (Eastern Standard Time).
+  const endsAt = Date.parse('2027-01-01T00:00:00-05:00');
+  if (Date.now() >= endsAt) return;
+
+  const dismissedKey = 'kimura-december-2026-popup-seen';
   const bookingUrl = 'https://kimuramassage.noterro.com/book-online/service/314303/Initial-Appointment-first-time-clients-only';
+  const returningUrl = 'https://kimuramassage.noterro.com/book-online/service/314304/Follow-up-Appointment';
   let previousFocus = null;
   let shown = false;
 
@@ -20,11 +25,10 @@
     .ip-copy{margin:12px 0 18px;color:#d8e2ec;font-size:15px;line-height:1.55}
     .ip-offer{display:flex;align-items:end;justify-content:space-between;gap:18px;margin-bottom:16px;padding:15px 0;border-block:1px solid rgba(255,255,255,.14)}
     .ip-offer strong{display:block;font-family:"Oswald",sans-serif;font-size:38px;line-height:1}.ip-offer strong small{font-family:"DM Sans",sans-serif;font-size:12px;font-weight:500}.ip-offer span{color:#cbd7e2;font-size:13px;line-height:1.45;text-align:right}
-    .ip-proof{display:grid;gap:8px;margin:0 0 20px;padding:0;list-style:none;color:#e7edf3;font-size:14px}.ip-proof li{display:flex;gap:9px}.ip-proof li::before{content:"✓";color:#ff8a3d;font-weight:800}
-    .ip-cta{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:56px;padding:14px 18px;border:0;border-radius:8px;background:#c94d00;color:#fff;font-size:17px;font-weight:800;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.2)}
-    .ip-cta:hover{background:#e15b08}.ip-cta:focus-visible,.ip-close:focus-visible,.ip-dismiss:focus-visible{outline:3px solid #fff;outline-offset:3px}
-    .ip-reassure{margin:10px 0 0;color:#cbd7e2;font-size:12px;line-height:1.5;text-align:center}
-    .ip-dismiss{display:block;width:100%;min-height:44px;margin-top:4px;border:0;background:transparent;color:#d8e2ec;font-size:13px;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+    .ip-cta{box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;width:100%;min-height:52px;padding:12px 16px;border:0;border-radius:8px;background:#c94d00;color:#fff;font-size:16px;font-weight:800;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.2)}
+    .ip-return{display:flex;align-items:center;justify-content:center;min-height:44px;margin-top:8px;color:#fff;font-size:15px;text-decoration:underline;text-underline-offset:3px}
+    .ip-cta:hover{background:#b84400}.ip-cta:focus-visible,.ip-close:focus-visible,.ip-return:focus-visible{outline:3px solid #fff;outline-offset:3px}
+    .ip-reassure{margin:0 0 16px;color:#d8e2ec;font-size:13px;line-height:1.5}
     @keyframes ip-fade{from{opacity:0}to{opacity:1}}@keyframes ip-rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
     @media(max-width:640px){.ip-overlay{align-items:flex-end;padding:0}.ip-modal{width:100%;max-height:calc(100dvh - 12px);padding:26px 20px calc(20px + env(safe-area-inset-bottom));border-radius:18px 18px 0 0}.ip-title{font-size:30px}.ip-copy{font-size:15px}.ip-offer strong{font-size:34px}}
     @media(prefers-reduced-motion:reduce){.ip-overlay,.ip-modal{animation:none}}
@@ -33,19 +37,14 @@
   const html = `
     <div class="ip-overlay" id="introPopupOverlay" role="dialog" aria-modal="true" aria-labelledby="ipTitle" aria-describedby="ipDescription">
       <div class="ip-modal" tabindex="-1">
-        <button class="ip-close" type="button" aria-label="Close booking offer">×</button>
-        <span class="ip-kicker">New client offer · Brampton RMT</span>
-        <h2 class="ip-title" id="ipTitle">Start with your first visit.</h2>
-        <p class="ip-copy" id="ipDescription">Start with a 60-minute RMT visit tailored to what feels tight, sore, or overworked.</p>
-        <div class="ip-offer"><strong>$109 <small>+ HST</small></strong><span>First 60-minute visit<br><s>$120 + HST regular</s></span></div>
-        <ul class="ip-proof">
-          <li>Assessment and treatment within the booked 60 minutes</li>
-          <li>Direct billing available for many plans</li>
-          <li>Private room and free street parking</li>
-        </ul>
-        <a href="${bookingUrl}" class="ip-cta" data-cta="popup_book_first_visit"><span>Book first visit</span><span aria-hidden="true">→</span></a>
-        <p class="ip-reassure">Choose your appointment length, then see available times</p>
-        <button class="ip-dismiss" type="button">Not now</button>
+        <button class="ip-close" type="button" aria-label="Close December booking reminder">×</button>
+        <span class="ip-kicker">December appointments · Brampton RMT</span>
+        <h2 class="ip-title" id="ipTitle">Do your massage benefits reset in December?</h2>
+        <p class="ip-copy" id="ipDescription">December fills up quickly. Book early for the best choice of times before your benefits reset.</p>
+        <div class="ip-offer"><strong>$120 <small>+ HST</small></strong><span>60-minute RMT visit</span></div>
+        <p class="ip-reassure">Check your plan’s reset date and coverage. Direct billing is available for eligible plans.</p>
+        <a href="${bookingUrl}" class="ip-cta" data-cta="december_popup_first_visit"><span>Check first-visit times</span><span aria-hidden="true">→</span></a>
+        <a href="${returningUrl}" class="ip-return" data-cta="december_popup_returning">Check returning-visit times</a>
       </div>
     </div>`;
 
@@ -86,10 +85,11 @@
   }
 
   function show() {
-    if (document.querySelector('dialog[open]')) return;
+    if (Date.now() >= endsAt || document.querySelector('dialog[open]')) return;
     if (shown || document.getElementById('introPopupOverlay')) return;
     try { if (sessionStorage.getItem(dismissedKey)) return; } catch (_) {}
     shown = true;
+    rememberDismissal();
     previousFocus = document.activeElement;
     if (!document.getElementById('introPopupStyles')) {
       const style = document.createElement('style');
@@ -101,11 +101,9 @@
     document.body.style.overflow = 'hidden';
     const overlay = document.getElementById('introPopupOverlay');
     overlay.querySelector('.ip-close').addEventListener('click', dismiss);
-    overlay.querySelector('.ip-dismiss').addEventListener('click', dismiss);
-    overlay.querySelector('.ip-cta').addEventListener('click', rememberDismissal);
     overlay.addEventListener('click', event => { if (event.target === overlay) dismiss(); });
     document.addEventListener('keydown', handleKeydown);
-    overlay.querySelector('.ip-cta').focus();
+    overlay.querySelector('.ip-close').focus({preventScroll: true});
   }
 
   const timer = window.setTimeout(show, 6000);

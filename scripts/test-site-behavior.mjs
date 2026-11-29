@@ -42,7 +42,7 @@ function booking(saved = null, fixedFirst = false, blockedStorage = false) {
 }
 const ui=booking();
 assert.equal(ui.options.hidden,false);
-assert.equal(ui.fields['#km-rate'].textContent,'$109');
+assert.equal(ui.fields['#km-rate'].textContent,'$120');
 ui.buttons[1].click();
 assert.equal(ui.fields['#km-rate'].textContent,'$120');
 assert.match(ui.fields['#km-rate-context'].textContent,/Returning visit/);
@@ -54,7 +54,7 @@ assert.equal(ui.storage.value,'return');
 const nextPage=booking(ui.storage.value);
 assert.match(nextPage.links[2].href,/314304/);
 ui.buttons[0].click();
-assert.match(ui.fields['#km-rate-context'].textContent,/Regular 60-minute visits: \$120 \+ HST/);
+assert.equal(ui.fields['#km-rate-context'].textContent,'First visit');
 assert.equal(ui.buttons[1]['aria-pressed'],'false');
 for(const link of ui.links)assert.match(link.href,/314303/);
 for(const link of ui.links)assert.equal(link.label.textContent,'Book first visit');

@@ -68,7 +68,7 @@ A client does not need to diagnose the right service. Describing the goal, healt
 - 75 minutes: $155 + HST
 - 90 minutes: $190 + HST
 - 120 minutes: $270 + HST
-- Eligible new-client 60-minute visit: $109 + HST
+- Eligible new-client 60-minute visit: $120 + HST
 
 RMT receipts are provided. Direct billing may be available when the client's plan and insurer approve the claim.
 

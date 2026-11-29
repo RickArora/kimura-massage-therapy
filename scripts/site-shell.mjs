@@ -1,6 +1,7 @@
 export const initialBooking = 'https://kimuramassage.noterro.com/book-online/service/314303/Initial-Appointment-first-time-clients-only';
 export const returningBooking = 'https://kimuramassage.noterro.com/book-online/service/314304/Follow-up-Appointment';
 export const release = '20261008-mobile-conversion';
+export const bookingRelease = '20261129-december';
 
 export function siteHeader(prefix = './') {
   return `<header class="site-header">
@@ -21,5 +22,5 @@ export function siteFooter(prefix = './') {
 }
 
 export function bookingDock() {
-  return `<div class="booking-dock" aria-label="Quick booking"><a href="tel:9052266336" class="dock-call" data-cta="mobile_call">Call</a><a class="site-button" href="${initialBooking}" data-booking-choice="dock" data-cta="mobile_first_visit"><span><strong data-booking-label>Book first visit</strong><small data-visit-summary>60 min · $109 + HST</small></span><span aria-hidden="true">↗</span></a></div>`;
+  return `<div class="booking-dock" aria-label="Quick booking"><a href="tel:9052266336" class="dock-call" data-cta="mobile_call">Call</a><a class="site-button" href="${initialBooking}" data-booking-choice="dock" data-cta="mobile_first_visit"><span><strong data-booking-label>Book first visit</strong><small data-visit-summary>60 min · $120 + HST</small></span><span aria-hidden="true">↗</span></a></div>`;
 }

@@ -26,7 +26,7 @@ All displayed clinic prices are base prices plus HST:
 - 75-minute RMT appointment: $155 + HST
 - 90-minute RMT appointment: $190 + HST
 - 120-minute RMT appointment: $270 + HST
-- Eligible new-client 60-minute RMT visit: $109 + HST
+- Eligible new-client 60-minute RMT visit: $120 + HST
 
 Accepted payment methods listed by the clinic are cash, debit, credit card, e-transfer, Apple Pay, and Google Pay.
 
