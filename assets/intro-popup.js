@@ -106,7 +106,7 @@
     overlay.querySelector('.ip-close').focus({preventScroll: true});
   }
 
-  const timer = window.setTimeout(show, 6000);
+  const timer = window.setTimeout(show, 3500);
   window.addEventListener('scroll', function onScroll() {
     const pageHeight = Math.max(document.documentElement.scrollHeight, document.body.scrollHeight);
     if ((window.scrollY + window.innerHeight) / pageHeight >= 0.4) {
