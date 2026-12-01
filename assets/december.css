@@ -1,0 +1,56 @@
+#kimura-homepage .km-holiday-ornaments {
+  display: none;
+}
+
+.km-december #kimura-homepage .km-hero {
+  position: relative;
+  background: radial-gradient(ellipse at top right, #285043, transparent 52%),
+    linear-gradient(140deg, #15352e, #112b24 62%, #142533);
+}
+
+.km-december #kimura-homepage .km-hero h1 span {
+  color: #f3c47e;
+}
+
+.km-december #kimura-homepage .km-holiday-ornaments {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-end: clamp(12px, 4vw, 48px);
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding-inline: 8px;
+  pointer-events: none;
+}
+
+.km-holiday-ornaments > span {
+  display: grid;
+  justify-items: center;
+  color: #e6bd79;
+}
+
+.km-holiday-ornaments > span::before {
+  content: "";
+  width: 1px;
+  height: 12px;
+  background: #e6bd79;
+}
+
+.km-holiday-ornaments > span::after {
+  content: "";
+  width: 16px;
+  height: 16px;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  background: radial-gradient(circle at 32% 28%, #efc584 2%, #c09049 55%, #91642f 94%);
+}
+
+.km-holiday-ornaments > span:nth-child(2)::before {
+  height: 26px;
+}
+
+.km-holiday-ornaments > span:nth-child(2)::after {
+  width: 18px;
+  height: 18px;
+  background: radial-gradient(circle at 32% 28%, #e78779 2%, #b44b44 53%, #7f2b36 94%);
+}
