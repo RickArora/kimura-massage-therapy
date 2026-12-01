@@ -6,8 +6,6 @@
   if (Date.now() >= endsAt) return;
 
   const dismissedKey = 'kimura-december-2026-popup-seen';
-  const variantKey = 'kimura-december-2026-variant';
-  const headline = 'Use your massage benefits before they reset';
   const bookingUrl = 'https://kimuramassage.noterro.com/book-online/service/314303/Initial-Appointment-first-time-clients-only';
   const returningUrl = 'https://kimuramassage.noterro.com/book-online/service/314304/Follow-up-Appointment';
   let previousFocus = null;
@@ -17,30 +15,6 @@
     if (sessionStorage.getItem(dismissedKey)) return;
   } catch (_) {}
   if (/intro-offer/.test(window.location.pathname)) return;
-  const homeBooking = document.querySelector('#home-book-link');
-  let variant;
-  try {
-    variant = sessionStorage.getItem(variantKey);
-    if (!variant && homeBooking && window.matchMedia('(max-width: 640px)').matches) {
-      variant = Math.random() < 0.5 ? 'banner' : 'popup';
-      sessionStorage.setItem(variantKey, variant);
-      window.trackDecemberExperiment?.('assigned');
-    }
-  } catch (_) {
-    variant = null;
-  }
-
-  if (variant === 'banner') {
-    if (homeBooking) {
-      const style = document.createElement('style');
-      style.textContent = `#kimura-homepage .december-banner{margin:10px 0 0;padding:10px 12px;border-left:3px solid #b84400;border-radius:6px;background:#fff4e9;color:#172b40;font-size:13px;line-height:1.4}
-        #kimura-homepage .december-banner strong{display:block;font-size:14px}
-        #kimura-homepage .december-banner p{margin:3px 0 0}`;
-      document.head.appendChild(style);
-      homeBooking.insertAdjacentHTML('afterend', `<aside class="december-banner" aria-label="December booking reminder"><strong>${headline}</strong><p>December fills quickly. Book early and check your plan’s reset date.</p></aside>`);
-    }
-    return;
-  }
 
   const css = `
     .ip-overlay{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(8,15,28,.76);backdrop-filter:blur(4px);animation:ip-fade .2s ease}
@@ -65,7 +39,7 @@
       <div class="ip-modal" tabindex="-1">
         <button class="ip-close" type="button" aria-label="Close December booking reminder">×</button>
         <span class="ip-kicker">December appointments · Brampton RMT</span>
-        <h2 class="ip-title" id="ipTitle">${headline}</h2>
+        <h2 class="ip-title" id="ipTitle">Use your massage benefits before they reset</h2>
         <p class="ip-copy" id="ipDescription">December fills up quickly. Book early for the best choice of times before your benefits reset.</p>
         <div class="ip-offer"><strong>$120 <small>+ HST</small></strong><span>60-minute RMT visit</span></div>
         <p class="ip-reassure">Check your plan’s reset date and coverage. Direct billing is available for eligible plans.</p>
