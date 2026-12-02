@@ -82,3 +82,57 @@
 .km-intro-dialog video{display:block;width:100%;aspect-ratio:16/9;max-height:calc(100dvh - 120px);object-fit:contain;background:#000}
 .km-intro-fallback{display:block;padding:12px 16px;color:#fff;font:14px/1.5 'DM Sans',sans-serif}
 html:has(.km-intro-dialog[open]){overflow:hidden}
+
+/* Keep the first booking action within reach on shorter phones. */
+#kimura-homepage .km-repeat-therapist {
+  color: inherit;
+  padding: 0;
+}
+
+@media (max-width: 760px) {
+  #kimura-homepage .km-home .km-hero {
+    padding-top: 20px;
+  }
+
+  #kimura-homepage .km-repeat-therapist {
+    display: none;
+  }
+
+  #kimura-homepage .km-home .km-hero-desc {
+    margin-bottom: 12px;
+  }
+
+  #kimura-homepage .km-therapist-mobile {
+    margin-bottom: 9px;
+  }
+
+  #kimura-homepage .km-therapist-mobile img {
+    width: 42px;
+    height: 42px;
+  }
+
+  #kimura-homepage .km-differentiators {
+    margin-bottom: 10px;
+  }
+
+  #kimura-homepage .km-home .km-visit {
+    display: flex;
+    flex-direction: column;
+  }
+
+  #kimura-homepage .km-home .km-segments { order: -3; }
+  #kimura-homepage .km-home .km-price-line { order: -2; }
+
+  #kimura-homepage .km-home #home-book-link {
+    order: -1;
+    margin-top: 10px;
+  }
+
+  #kimura-homepage .km-price {
+    white-space: nowrap;
+  }
+
+  #kimura-homepage .km-price small {
+    display: inline;
+  }
+}

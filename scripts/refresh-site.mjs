@@ -1,7 +1,7 @@
 import {readFileSync, writeFileSync, readdirSync} from 'node:fs';
 import {dirname} from 'node:path';
 import {fileURLToPath} from 'node:url';
-import {siteHeader, siteFooter, bookingDock, initialBooking, release, bookingRelease, decemberPopupRelease} from './site-shell.mjs';
+import {siteHeader, siteFooter, bookingDock, initialBooking, release, bookingRelease, decemberPopupRelease, homeStyleRelease} from './site-shell.mjs';
 
 function removeDiv(html, className) {
   const startPattern = new RegExp(`<div\\b[^>]*class="[^"\\n]*\\b${className}\\b[^"\\n]*"[^>]*>`, 'i');
@@ -53,7 +53,7 @@ export function refreshHtml(source, file) {
   html = html.replace(/(src="[^"\n]*assets\/analytics\.js)(?:\?[^"\n]*)?"/g, `$1?v=${decemberPopupRelease}"`);
   if (!html.includes('assets/analytics.js')) html = html.replace('</head>', `<script src="${prefix}assets/analytics.js?v=${decemberPopupRelease}" defer></script>\n</head>`);
   html = html.replace(/<script\b[^>]*src="[^"]*assets\/(?:home|booking)\.js[^"\n]*"[^>]*>\s*<\/script>/gi, '');
-  html = html.replace(/(href="[^"\n]*assets\/home\.css)(?:\?[^"\n]*)?"/g, `$1?v=${release}"`);
+  html = html.replace(/(href="[^"\n]*assets\/home\.css)(?:\?[^"\n]*)?"/g, `$1?v=${homeStyleRelease}"`);
   html = html.replace('</head>', `<script src="${prefix}assets/booking.js?v=${bookingRelease}" defer></script><script src="${prefix}assets/intro-popup.js?v=${decemberPopupRelease}" defer></script><link rel="stylesheet" href="${prefix}assets/site.css?v=${release}"><script src="${prefix}assets/site.js?v=${release}" defer></script>\n</head>`);
   html = html.replace('</body>', bookingDock() + '\n</body>');
   if (file === 'blog/index.html' && !html.includes('id="guide-search"')) {

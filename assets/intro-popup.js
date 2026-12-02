@@ -19,7 +19,7 @@
 
   const css = `
     .ip-overlay{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(8,15,28,.76);backdrop-filter:blur(4px);animation:ip-fade .2s ease}
-    .ip-modal{position:relative;width:min(100%,440px);max-height:calc(100dvh - 32px);overflow:auto;padding:32px 26px calc(26px + env(safe-area-inset-bottom));border-radius:16px;background:linear-gradient(145deg,#21473c,#132e29 55%,#152837);color:#fff;box-shadow:inset 0 2px #d6ac63,0 24px 80px rgba(0,0,0,.48);animation:ip-rise .24s ease}
+    .ip-modal{position:relative;width:min(100%,440px);max-height:calc(100dvh - 32px);overflow:auto;overscroll-behavior:contain;padding:32px 26px calc(26px + env(safe-area-inset-bottom));border-radius:16px;background:linear-gradient(145deg,#21473c,#132e29 55%,#152837);color:#fff;box-shadow:inset 0 2px #d6ac63,0 24px 80px rgba(0,0,0,.48);animation:ip-rise .24s ease}
     .ip-close{position:absolute;top:10px;right:10px;width:44px;height:44px;border:1px solid rgba(255,255,255,.22);border-radius:9px;background:rgba(255,255,255,.08);color:#fff;font-size:21px;cursor:pointer}
     .ip-kicker{display:block;margin:0 48px 10px 0;color:#f3c47e;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
     .ip-title{margin:0;font-family:"Oswald",sans-serif;font-size:clamp(28px,7vw,38px);font-weight:600;line-height:1.08;letter-spacing:.01em;text-transform:uppercase}
@@ -31,7 +31,27 @@
     .ip-cta:hover{background:#b84400}.ip-cta:focus-visible,.ip-close:focus-visible,.ip-return:focus-visible{outline:3px solid #fff;outline-offset:3px}
     .ip-reassure{margin:0 0 16px;color:#d8e2ec;font-size:13px;line-height:1.5}
     @keyframes ip-fade{from{opacity:0}to{opacity:1}}@keyframes ip-rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
-    @media(max-width:640px){.ip-overlay{align-items:flex-end;padding:0}.ip-modal{width:100%;max-height:calc(100dvh - 12px);padding:26px 20px calc(20px + env(safe-area-inset-bottom));border-radius:18px 18px 0 0}.ip-title{font-size:30px}.ip-copy{font-size:15px}.ip-offer strong{font-size:34px}}
+    @media(max-width:640px){
+      .ip-overlay{align-items:flex-end;padding:0}
+      .ip-modal{width:100%;max-height:calc(100dvh - 12px);padding:22px 18px calc(14px + env(safe-area-inset-bottom));border-radius:18px 18px 0 0}
+      .ip-title{font-size:clamp(25px,7vw,30px)}
+      .ip-copy{margin:10px 0 13px}
+      .ip-offer{margin-bottom:12px;padding-block:12px}
+      .ip-offer strong{font-size:34px}
+      .ip-reassure{margin-bottom:12px}
+      .ip-return{margin-top:4px}
+    }
+    @media(max-height:500px){
+      .ip-overlay{padding:8px}
+      .ip-modal{max-height:calc(100dvh - 16px);padding:14px 16px calc(8px + env(safe-area-inset-bottom));border-radius:12px}
+      .ip-title{font-size:23px}
+      .ip-kicker,.ip-copy,.ip-reassure{margin-bottom:8px}
+      .ip-copy{margin-top:6px;font-size:14px}
+      .ip-offer{margin-bottom:8px;padding-block:8px}
+      .ip-offer strong{font-size:30px}
+      .ip-cta{min-height:44px}
+      .ip-return{margin-top:0}
+    }
     @media(prefers-reduced-motion:reduce){.ip-overlay,.ip-modal{animation:none}}
   `;
 
@@ -41,9 +61,9 @@
         <button class="ip-close" type="button" aria-label="Close December booking reminder">×</button>
         <span class="ip-kicker"><span aria-hidden="true">✦ </span>December appointments · Brampton RMT</span>
         <h2 class="ip-title" id="ipTitle">Use your massage benefits before they reset</h2>
-        <p class="ip-copy" id="ipDescription">December fills up quickly. Book early for the best choice of times before your benefits reset.</p>
+        <p class="ip-copy" id="ipDescription">December fills quickly. Book early for the best choice of times.</p>
         <div class="ip-offer"><strong>$120 <small>+ HST</small></strong><span>60-minute RMT visit</span></div>
-        <p class="ip-reassure">Check your plan’s reset date and coverage. Direct billing is available for eligible plans.</p>
+        <p class="ip-reassure">Direct billing for eligible plans. Check your plan’s reset date and coverage.</p>
         <a href="${bookingUrl}" class="ip-cta" data-cta="december_popup_first_visit"><span>Check first-visit times</span><span aria-hidden="true">→</span></a>
         <a href="${returningUrl}" class="ip-return" data-cta="december_popup_returning">Check returning-visit times</a>
       </div>
