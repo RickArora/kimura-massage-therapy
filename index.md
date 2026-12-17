@@ -21,7 +21,7 @@ Kimura Massage Therapy & Rehab is a registered massage therapy clinic at 14 Bloc
 - 120 minutes: $270 + HST
 - New-client 60-minute visit: $120 + HST
 
-Payment is accepted by cash, debit, credit card, e-transfer, Apple Pay, and Google Pay. Direct billing is available for many insurers when the plan and insurer permit it. Clients receive an RMT receipt.
+Payment is accepted by cash, debit, credit card, e-transfer, Apple Pay, and Google Pay. Direct billing is available with most major insurers when the plan and insurer permit it. Clients receive an RMT receipt.
 
 ## Services
 
