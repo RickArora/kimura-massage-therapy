@@ -4,7 +4,6 @@ import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 const site = 'https://kimuramassage.com';
 const today = '2026-08-28';
 const displayDate = 'August 28, 2026';
-const linkVersion = '20260828-1';
 const googleAdsTag = `<!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=AW-18223992858"></script>
 <script>
@@ -15,7 +14,7 @@ const googleAdsTag = `<!-- Google tag (gtag.js) -->
 </script>`;
 const pagesBase = '';
 const rootHref = (path = '/') => `${pagesBase}${path}`;
-const blogHref = (slug) => `${pagesBase}/blog/${slug}.html?v=${linkVersion}`;
+const blogHref = (slug) => `${pagesBase}/blog/${slug}`;
 const topics = [
   'Tight shoulders',
   'Tight neck',
@@ -553,35 +552,35 @@ const trafficTopics = [
 
 const existingPosts = [
   {
-    href: '/blog/deep-tissue-massage-guide.html',
+    href: '/blog/deep-tissue-massage-guide',
     tag: 'Treatment Guide',
     title: 'Deep Tissue Massage: Pressure, Benefits, Risks &amp; What to Expect',
     excerpt: 'A candid guide to what deep tissue massage means, why harder is not always better, realistic evidence, safety precautions, consent, and aftercare.',
     meta: 'By Ricky Arora, RMT · August 28, 2026 · 9 min read'
   },
   {
-    href: '/blog/does-insurance-cover-rmt-massage-ontario.html',
+    href: '/blog/does-insurance-cover-rmt-massage-ontario',
     tag: 'Insurance &amp; Benefits',
     title: 'Does Insurance Cover RMT Massage Therapy in Ontario?',
     excerpt: "Most extended health benefit plans cover RMT massage, but only when performed by a Registered Massage Therapist. Here's how to find out what your plan covers and how to submit a claim.",
     meta: 'By Ricky Arora, RMT · May 1, 2025 · 5 min read'
   },
   {
-    href: '/blog/deep-tissue-vs-swedish-massage.html',
+    href: '/blog/deep-tissue-vs-swedish-massage',
     tag: 'Choosing a Treatment',
     title: 'Deep Tissue vs. Swedish Massage: Which Should You Choose?',
     excerpt: 'Both are popular, but they serve very different goals. This guide breaks down the differences and helps you choose the right treatment based on what your body actually needs.',
     meta: 'By Ricky Arora, RMT · April 15, 2025 · 6 min read'
   },
   {
-    href: '/blog/what-to-expect-rmt-massage-brampton.html',
+    href: '/blog/what-to-expect-rmt-massage-brampton',
     tag: 'First-Time Clients',
     title: 'What to Expect at Your First RMT Massage in Brampton',
     excerpt: "First appointment with an RMT? Here's exactly what happens: intake, draping, pressure communication, and what you'll feel in the 24 hours after. No surprises.",
     meta: 'By Ricky Arora, RMT · June 1, 2025 · 5 min read'
   },
   {
-    href: '/blog/how-often-should-you-get-a-massage.html',
+    href: '/blog/how-often-should-you-get-a-massage',
     tag: 'Treatment Frequency',
     title: "How Often Should You Get a Massage? A Brampton RMT's Guide",
     excerpt: "The right frequency depends entirely on your goal. Stress management, chronic pain, sports recovery, and general maintenance all call for different schedules. Here's how to think about it.",
@@ -930,7 +929,7 @@ const legacyJobPageFor = (job) => {
   const title = `Massage for ${pluralTitle}: Sore Muscles From Work`;
   const safeTitle = escapeHtml(title);
   const description = `Massage for ${lowerPluralTitle}: common sore muscles, work-related tension, self-care tips, and when to book RMT massage therapy in Brampton.`;
-  const url = `${site}/blog/${slug}.html`;
+  const url = `${site}/blog/${slug}`;
   const work = legacyJobWorkPatternFor(job);
   const related = legacyJobRelatedFor(job);
   const soreList = work.muscles.map((muscle) => `<li>${escapeHtml(muscle)}</li>`).join('\n          ');
@@ -961,7 +960,7 @@ const legacyJobPageFor = (job) => {
   <script src="/assets/analytics.js" defer></script>
   ${googleAdsTag}
   <script type="application/ld+json">
-  ${JSON.stringify({
+${JSON.stringify({
     '@context': 'https://schema.org',
     '@graph': [
       { '@type': 'MedicalBusiness', '@id': `${site}/#business`, name: 'Kimura Massage Therapy & Rehab', url: site, telephone: '+1-905-226-6336' },
@@ -969,7 +968,7 @@ const legacyJobPageFor = (job) => {
         '@type': 'Article',
         headline: title,
         description,
-        author: { '@type': 'Person', name: 'Ricky Arora', jobTitle: 'Registered Massage Therapist', honorificSuffix: 'RMT' },
+        author: { '@type': 'Person', name: 'Ricky Arora', jobTitle: 'Registered Massage Therapist', honorificSuffix: 'RMT', '@id': `${site}/#ricky-arora` },
         publisher: { '@id': `${site}/#business` },
         datePublished: today,
         dateModified: today,
@@ -1001,7 +1000,7 @@ const legacyJobPageFor = (job) => {
       }
     ]
   }, null, 2)}
-  </script>
+</script>
 </head>
 <body>
 ${nav()}
@@ -1379,7 +1378,7 @@ const articleSchema = ({ title, description, url, about }) => ({
     {
       '@type': 'Article', headline: title, description,
       image: [`${site}/assets/kimura-treatment-room.webp`],
-      author: { '@type': 'Person', name: 'Ricky Arora', jobTitle: 'Registered Massage Therapist', honorificSuffix: 'RMT', url: `${site}/#about` },
+      author: { '@type': 'Person', name: 'Ricky Arora', jobTitle: 'Registered Massage Therapist', honorificSuffix: 'RMT', url: `${site}/#about`, '@id': `${site}/#ricky-arora` },
       publisher: { '@id': `${site}/#business` }, datePublished: today, dateModified: today,
       mainEntityOfPage: url, about
     },
@@ -1400,8 +1399,10 @@ const occupationPageFor = (occupation) => {
   const title = `${displayTitle}: Massage and Work Recovery Guide`;
   const seoTitle = `${seoLabel}: Massage & Work Recovery | Brampton RMT`;
   const description = `RMT work recovery guide for ${seoLabel.toLowerCase()}: common job demands, tired areas, practical resets, massage limits, and when to seek other care.`;
-  const url = `${site}/blog/${slug}.html`;
-  const aliases = occupation.aliases.map((alias) => jobDisplayOverrides.get(alias) || alias);
+  const url = `${site}/blog/${slug}`;
+  const aliases = occupation.aliases
+    .map((alias) => jobDisplayOverrides.get(alias) || alias)
+    .filter((alias) => alias !== 'Gamer');
   const shownAliases = aliases.slice(0, 12);
   const related = relatedOccupationGuidesFor(occupation);
   const intro = pickFor(occupation.title, [
@@ -1440,7 +1441,9 @@ const occupationPageFor = (occupation) => {
   <link rel="stylesheet" href="/style.css" />
   <script src="/assets/analytics.js" defer></script>
   ${googleAdsTag}
-  <script type="application/ld+json">${JSON.stringify(articleSchema({ title, description, url, about: [{ '@type': 'Occupation', name: occupation.title }, { '@type': 'MedicalTherapy', name: 'Massage therapy' }] }), null, 2)}</script>
+  <script type="application/ld+json">
+${JSON.stringify(articleSchema({ title, description, url, about: [{ '@type': 'Occupation', name: occupation.title }, { '@type': 'MedicalTherapy', name: 'Massage therapy' }] }), null, 2)}
+</script>
 </head>
 <body>
 ${nav()}
@@ -1509,10 +1512,10 @@ const jobPageFor = (job) => {
   const displayTitle = jobDisplayFor(job);
   const pluralTitle = pluralizeJobTitle(displayTitle);
   const occupationTitle = occupation.title;
-  const occupationUrl = `${site}/blog/${occupationSlugFor(occupation)}.html`;
+  const occupationUrl = `${site}/blog/${occupationSlugFor(occupation)}`;
   const title = `Massage and Work Recovery for ${pluralTitle}`;
   const description = `Work recovery guide for ${pluralTitle.toLowerCase()}: likely job demands, commonly tired areas, practical resets, and when RMT massage may fit.`;
-  const url = `${site}/blog/${slug}.html`;
+  const url = `${site}/blog/${slug}`;
   const areaList = profile.areas.slice(0, 3).map(([area, reason]) => `<li><strong>${escapeHtml(sentenceCase(area))}:</strong> ${escapeHtml(reason)}.</li>`).join('\n          ');
   const resetList = profile.resets.map((item) => `<li>${escapeHtml(item)}</li>`).join('\n          ');
   const opening = pickFor(job.title, [
@@ -1630,7 +1633,7 @@ const trafficPageFor = (topic) => {
   const displayKeyphrase = titleCase(topic.keyphrase);
   const title = `${displayKeyphrase}: RMT Massage Guide`;
   const description = `Guide to ${topic.keyphrase}: ${topic.angle}, plus when to book RMT massage therapy in Brampton.`;
-  const url = `${site}/blog/${slug}.html`;
+  const url = `${site}/blog/${slug}`;
   const safeTitle = escapeHtml(title);
   const safeKeyphrase = escapeHtml(topic.keyphrase);
   const related = trafficRelatedFor(topic);
@@ -1661,7 +1664,7 @@ const trafficPageFor = (topic) => {
   <script src="/assets/analytics.js" defer></script>
   ${googleAdsTag}
   <script type="application/ld+json">
-  ${JSON.stringify({
+${JSON.stringify({
     '@context': 'https://schema.org',
     '@graph': [
       { '@type': 'MedicalBusiness', '@id': `${site}/#business`, name: 'Kimura Massage Therapy & Rehab', url: site, telephone: '+1-905-226-6336' },
@@ -1669,7 +1672,7 @@ const trafficPageFor = (topic) => {
         '@type': 'Article',
         headline: title,
         description,
-        author: { '@type': 'Person', name: 'Ricky Arora', jobTitle: 'Registered Massage Therapist', honorificSuffix: 'RMT' },
+        author: { '@type': 'Person', name: 'Ricky Arora', jobTitle: 'Registered Massage Therapist', honorificSuffix: 'RMT', '@id': `${site}/#ricky-arora` },
         publisher: { '@id': `${site}/#business` },
         datePublished: today,
         dateModified: today,
@@ -1686,7 +1689,7 @@ const trafficPageFor = (topic) => {
       }
     ]
   }, null, 2)}
-  </script>
+</script>
 </head>
 <body>
 ${nav()}
@@ -1809,9 +1812,9 @@ const nav = (active = 'Blog') => `
       <li class="nav-dropdown">
         <a href="/#services">Services ▾</a>
         <div class="nav-dropdown-menu">
-          <a href="/swedish-massage-brampton.html">Swedish Massage</a>
-          <a href="/deep-tissue-massage-brampton.html">Deep Tissue Massage</a>
-          <a href="/sports-massage-brampton.html">Sports Massage</a>
+          <a href="/swedish-massage-brampton">Swedish Massage</a>
+          <a href="/deep-tissue-massage-brampton">Deep Tissue Massage</a>
+          <a href="/sports-massage-brampton">Sports Massage</a>
         </div>
       </li>
       <li><a href="/#prices">Prices</a></li>
@@ -1831,9 +1834,9 @@ const nav = (active = 'Blog') => `
   <div class="mobile-nav-inner">
     <button class="mobile-nav-close" id="mobileNavClose">x</button>
     <a href="/#services" onclick="closeMobileNav()">Services</a>
-    <a href="/swedish-massage-brampton.html" onclick="closeMobileNav()" style="padding-left:16px;font-size:15px;border-color:transparent;">Swedish Massage</a>
-    <a href="/deep-tissue-massage-brampton.html" onclick="closeMobileNav()" style="padding-left:16px;font-size:15px;border-color:transparent;">Deep Tissue</a>
-    <a href="/sports-massage-brampton.html" onclick="closeMobileNav()" style="padding-left:16px;font-size:15px;">Sports Massage</a>
+    <a href="/swedish-massage-brampton" onclick="closeMobileNav()" style="padding-left:16px;font-size:15px;border-color:transparent;">Swedish Massage</a>
+    <a href="/deep-tissue-massage-brampton" onclick="closeMobileNav()" style="padding-left:16px;font-size:15px;border-color:transparent;">Deep Tissue</a>
+    <a href="/sports-massage-brampton" onclick="closeMobileNav()" style="padding-left:16px;font-size:15px;">Sports Massage</a>
     <a href="/#prices" onclick="closeMobileNav()">Prices</a>
     <a href="/blog/" onclick="closeMobileNav()">Blog</a>
     <a href="/#about" onclick="closeMobileNav()">About</a>
@@ -1858,9 +1861,9 @@ const footer = `
       <div class="footer-col">
         <h4>Services</h4>
         <ul>
-          <li><a href="/swedish-massage-brampton.html">Swedish Massage</a></li>
-          <li><a href="/deep-tissue-massage-brampton.html">Deep Tissue Massage</a></li>
-          <li><a href="/sports-massage-brampton.html">Sports Massage</a></li>
+          <li><a href="/swedish-massage-brampton">Swedish Massage</a></li>
+          <li><a href="/deep-tissue-massage-brampton">Deep Tissue Massage</a></li>
+          <li><a href="/sports-massage-brampton">Sports Massage</a></li>
           <li><a href="/#prices">Pricing</a></li>
         </ul>
       </div>
@@ -1914,7 +1917,7 @@ const pageFor = (topic) => {
   const treatment = treatmentFor(topic, region);
   const related = relatedFor(region).filter((item) => item !== topic).slice(0, 3);
   const description = `Simple guide to ${topic.toLowerCase()}: why it happens, stretches that may help, and when to book RMT massage therapy in Brampton.`;
-  const url = `${site}/blog/${slug}.html`;
+  const url = `${site}/blog/${slug}`;
 
   return `<!DOCTYPE html>
 <html lang="en">
@@ -1941,7 +1944,7 @@ const pageFor = (topic) => {
   <script src="/assets/analytics.js" defer></script>
   ${googleAdsTag}
   <script type="application/ld+json">
-  ${JSON.stringify({
+${JSON.stringify({
     '@context': 'https://schema.org',
     '@graph': [
       {
@@ -1955,7 +1958,7 @@ const pageFor = (topic) => {
         '@type': 'Article',
         headline: title,
         description,
-        author: { '@type': 'Person', name: 'Ricky Arora', jobTitle: 'Registered Massage Therapist', honorificSuffix: 'RMT' },
+        author: { '@type': 'Person', name: 'Ricky Arora', jobTitle: 'Registered Massage Therapist', honorificSuffix: 'RMT', '@id': `${site}/#ricky-arora` },
         publisher: { '@id': `${site}/#business` },
         datePublished: today,
         dateModified: today,
@@ -1971,7 +1974,7 @@ const pageFor = (topic) => {
       }
     ]
   }, null, 2)}
-  </script>
+</script>
 </head>
 <body>
 ${nav()}
@@ -2099,7 +2102,7 @@ const clinicalPageFor = (topic) => {
   const care = clinicalCareFor(topic, region);
   const related = clinicalRelatedFor(region).filter((item) => clinicalSlugFor(item) !== slug).slice(0, 3);
   const description = `Simple guide to ${topic.toLowerCase()}: common causes, symptoms, safe self-care, and when RMT massage therapy in Brampton may help.`;
-  const url = `${site}/blog/${slug}.html`;
+  const url = `${site}/blog/${slug}`;
 
   return `<!DOCTYPE html>
 <html lang="en">
@@ -2126,7 +2129,7 @@ const clinicalPageFor = (topic) => {
   <script src="/assets/analytics.js" defer></script>
   ${googleAdsTag}
   <script type="application/ld+json">
-  ${JSON.stringify({
+${JSON.stringify({
     '@context': 'https://schema.org',
     '@graph': [
       {
@@ -2140,7 +2143,7 @@ const clinicalPageFor = (topic) => {
         '@type': 'Article',
         headline: title,
         description,
-        author: { '@type': 'Person', name: 'Ricky Arora', jobTitle: 'Registered Massage Therapist', honorificSuffix: 'RMT' },
+        author: { '@type': 'Person', name: 'Ricky Arora', jobTitle: 'Registered Massage Therapist', honorificSuffix: 'RMT', '@id': `${site}/#ricky-arora` },
         publisher: { '@id': `${site}/#business` },
         datePublished: today,
         dateModified: today,
@@ -2156,7 +2159,7 @@ const clinicalPageFor = (topic) => {
       }
     ]
   }, null, 2)}
-  </script>
+</script>
 </head>
 <body>
 ${nav()}
@@ -2284,7 +2287,7 @@ const posturePageFor = (topic) => {
   const care = postureCareFor(region);
   const related = postureRelatedFor(topic).filter((item) => postureSlugFor(item) !== slug).slice(0, 3);
   const description = `Simple guide to ${topic.toLowerCase()}: why posture patterns happen, what they can feel like, and when RMT massage therapy in Brampton may help.`;
-  const url = `${site}/blog/${slug}.html`;
+  const url = `${site}/blog/${slug}`;
 
   return `<!DOCTYPE html>
 <html lang="en">
@@ -2311,7 +2314,7 @@ const posturePageFor = (topic) => {
   <script src="/assets/analytics.js" defer></script>
   ${googleAdsTag}
   <script type="application/ld+json">
-  ${JSON.stringify({
+${JSON.stringify({
     '@context': 'https://schema.org',
     '@graph': [
       { '@type': 'MedicalBusiness', '@id': `${site}/#business`, name: 'Kimura Massage Therapy & Rehab', url: site, telephone: '+1-905-226-6336' },
@@ -2319,7 +2322,7 @@ const posturePageFor = (topic) => {
         '@type': 'Article',
         headline: title,
         description,
-        author: { '@type': 'Person', name: 'Ricky Arora', jobTitle: 'Registered Massage Therapist', honorificSuffix: 'RMT' },
+        author: { '@type': 'Person', name: 'Ricky Arora', jobTitle: 'Registered Massage Therapist', honorificSuffix: 'RMT', '@id': `${site}/#ricky-arora` },
         publisher: { '@id': `${site}/#business` },
         datePublished: today,
         dateModified: today,
@@ -2335,7 +2338,7 @@ const posturePageFor = (topic) => {
       }
     ]
   }, null, 2)}
-  </script>
+</script>
 </head>
 <body>
 ${nav()}
@@ -2452,7 +2455,7 @@ ${footer}
 };
 
 const deepTissueGuidePage = () => {
-  const canonical = `${site}/blog/deep-tissue-massage-guide.html`;
+  const canonical = `${site}/blog/deep-tissue-massage-guide`;
   const title = 'Deep Tissue Massage: Pressure, Benefits, Risks & What to Expect';
   const description = 'An RMT explains deep tissue massage, realistic benefits, pressure, risks, consent, aftercare, and when to choose another kind of care.';
   return `<!DOCTYPE html>
@@ -2481,7 +2484,7 @@ const deepTissueGuidePage = () => {
   <script src="/assets/analytics.js" defer></script>
   ${googleAdsTag}
   <script type="application/ld+json">
-  ${JSON.stringify({
+${JSON.stringify({
     '@context': 'https://schema.org',
     '@graph': [
       {
@@ -2492,7 +2495,7 @@ const deepTissueGuidePage = () => {
         dateModified: today,
         mainEntityOfPage: canonical,
         image: `${site}/assets/kimura-treatment-room.jpg`,
-        author: { '@type': 'Person', name: 'Ricky Arora', jobTitle: 'Registered Massage Therapist' },
+        author: { '@type': 'Person', '@id': `${site}/#ricky-arora`, name: 'Ricky Arora', jobTitle: 'Registered Massage Therapist' },
         publisher: { '@id': `${site}/#business` }
       },
       { '@type': 'MedicalBusiness', '@id': `${site}/#business`, name: 'Kimura Massage Therapy & Rehab', url: site, telephone: '+1-905-226-6336' },
@@ -2503,7 +2506,7 @@ const deepTissueGuidePage = () => {
       ] }
     ]
   }, null, 2)}
-  </script>
+</script>
 </head>
 <body>
 ${nav()}
@@ -2567,7 +2570,7 @@ ${nav()}
   <h2 id="booking">Deep tissue massage pricing in Brampton</h2>
   <p>Kimura Massage Therapy &amp; Rehab offers RMT appointments at $80 + HST for 30 minutes, $105 + HST for 45 minutes, $120 + HST for 60 minutes, $155 + HST for 75 minutes, $190 + HST for 90 minutes, and $270 + HST for 120 minutes. The same 60-minute rate applies to first and returning visits. RMT receipts are provided, and direct billing may be available when approved by your plan.</p>
 
-  <div class="article-cta"><div class="article-cta-text"><h3>Book an Assessment-Led RMT Session</h3><p>Choose a time, then discuss pressure and treatment goals with Ricky Arora, RMT, before treatment begins.</p></div><div class="article-cta-btns"><a href="https://kimuramassage.noterro.com/service-category/59418/Appointments" class="btn-white">Book Online</a><a href="tel:9052266336" class="btn-white-outline">Call (905) 226-6336</a></div></div>
+  <div class="article-cta"><div class="article-cta-text"><h3>Book an Assessment-Led RMT Session</h3><p>Choose a time, then discuss pressure and treatment goals with Ricky Arora, RMT, before treatment begins.</p></div><div class="article-cta-btns"><a href="https://kimuramassage.noterro.com/service-category/59418/Appointments" class="btn-white">Book Now</a><a href="tel:9052266336" class="btn-white-outline">Call (905) 226-6336</a></div></div>
 
   <h2 id="sources">Sources and further reading</h2>
   <ul>
@@ -2579,7 +2582,7 @@ ${nav()}
   <p><em>This article is general education, not a diagnosis or individualized medical advice.</em></p>
 </article>
 
-<aside class="article-sidebar"><div class="sidebar-book"><h3>Book RMT Massage</h3><p>Focused massage with pressure adjusted to your comfort and goals.</p><a href="https://kimuramassage.noterro.com/service-category/59418/Appointments" class="btn-white" style="margin-bottom:10px;">Book Online</a><a href="tel:9052266336" class="btn-white-outline">Call (905) 226-6336</a></div><div class="sidebar-toc"><h4>In This Article</h4><ul>
+<aside class="article-sidebar"><div class="sidebar-book"><h3>Book RMT Massage</h3><p>Focused massage with pressure adjusted to your comfort and goals.</p><a href="https://kimuramassage.noterro.com/service-category/59418/Appointments" class="btn-white" style="margin-bottom:10px;">Book Now</a><a href="tel:9052266336" class="btn-white-outline">Call (905) 226-6336</a></div><div class="sidebar-toc"><h4>In This Article</h4><ul>
   <li><a href="#meaning">What It Means</a></li><li><a href="#pressure">Pressure and Pain</a></li><li><a href="#evidence">Realistic Benefits</a></li><li><a href="#caution">Safety</a></li><li><a href="#appointment">The Appointment</a></li><li><a href="#aftercare">Aftercare</a></li><li><a href="#comparison">Compare Styles</a></li><li><a href="#booking">Pricing</a></li><li><a href="#sources">Sources</a></li>
 </ul></div></aside>
 </div></div></section>
@@ -2647,7 +2650,7 @@ const indexPage = () => {
   <script src="/assets/analytics.js" defer></script>
   ${googleAdsTag}
   <script type="application/ld+json">
-  ${JSON.stringify({
+${JSON.stringify({
     '@context': 'https://schema.org',
     '@graph': [
       { '@type': 'MedicalBusiness', '@id': `${site}/#business`, name: 'Kimura Massage Therapy & Rehab', url: site, telephone: '+1-905-226-6336' },
@@ -2658,7 +2661,7 @@ const indexPage = () => {
       ] }
     ]
   }, null, 2)}
-  </script>
+</script>
 </head>
 <body>
 ${nav()}
@@ -2775,7 +2778,7 @@ ${cards}
         <p>Swedish, deep tissue, and sports massage by Registered Massage Therapist Ricky Arora.</p>
       </div>
       <div class="booking-panel-actions">
-        <a href="https://kimuramassage.noterro.com/" class="btn-white">Book Online</a>
+        <a href="https://kimuramassage.noterro.com/" class="btn-white">Book Now</a>
         <a href="tel:9052266336" class="btn-white-outline">Call (905) 226-6336</a>
       </div>
     </div>
@@ -2788,36 +2791,33 @@ ${footer}
 `;
 };
 
-const sitemap = () => {
-  const urls = [
-    ['/', '2025-05-01', 'monthly', '1.0'],
-    ['/swedish-massage-brampton.html', '2025-05-01', 'monthly', '0.9'],
-    ['/deep-tissue-massage-brampton.html', '2025-05-01', 'monthly', '0.9'],
-    ['/sports-massage-brampton.html', '2025-05-01', 'monthly', '0.9'],
-    ['/blog/', today, 'weekly', '0.8'],
-    ['/blog/deep-tissue-massage-guide.html', today, 'monthly', '0.8'],
-    ['/blog/what-to-expect-rmt-massage-brampton.html', '2025-06-01', 'monthly', '0.7'],
-    ['/blog/does-insurance-cover-rmt-massage-ontario.html', '2025-05-01', 'monthly', '0.7'],
-    ['/blog/deep-tissue-vs-swedish-massage.html', '2025-04-15', 'monthly', '0.7'],
-    ['/blog/how-often-should-you-get-a-massage.html', '2025-04-01', 'monthly', '0.7'],
-    ...trafficTopics.map((topic) => [`/blog/${trafficSlugFor(topic)}.html`, today, 'monthly', '0.58']),
-    ...occupationRows.map((occupation) => [`/blog/${occupationSlugFor(occupation)}.html`, today, 'monthly', '0.62']),
-    ...topics.map((topic) => [`/blog/${slugify(topic)}.html`, today, 'monthly', '0.6']),
-    ...clinicalTopics.map((topic) => [`/blog/${clinicalSlugFor(topic)}.html`, today, 'monthly', '0.6']),
-    ...postureTopics.map((topic) => [`/blog/${postureSlugFor(topic)}.html`, today, 'monthly', '0.6'])
-  ];
-
-  return `<?xml version="1.0" encoding="UTF-8"?>
+const sitemap = () => `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${urls.map(([path, lastmod, changefreq, priority]) => `  <url>
-    <loc>${site}${path}</loc>
-    <lastmod>${lastmod}</lastmod>
-    <changefreq>${changefreq}</changefreq>
-    <priority>${priority}</priority>
-  </url>`).join('\n')}
+  <url><loc>https://kimuramassage.com/</loc><lastmod>2026-12-15</lastmod></url>
+  <url><loc>https://kimuramassage.com/sports-massage-brampton</loc><lastmod>2026-12-15</lastmod></url>
+  <url><loc>https://kimuramassage.com/deep-tissue-massage-brampton</loc><lastmod>2026-12-15</lastmod></url>
+  <url><loc>https://kimuramassage.com/swedish-massage-brampton</loc><lastmod>2026-12-15</lastmod></url>
+  <url><loc>https://kimuramassage.com/massage-therapy-northwest-brampton</loc><lastmod>2026-12-15</lastmod></url>
+  <url><loc>https://kimuramassage.com/massage-therapy-mississauga</loc><lastmod>2026-12-15</lastmod></url>
+  <url><loc>https://kimuramassage.com/massage-therapy-caledon</loc><lastmod>2026-12-15</lastmod></url>
+  <url><loc>https://kimuramassage.com/intro-offer</loc><lastmod>2026-12-15</lastmod></url>
+  <url><loc>https://kimuramassage.com/policies</loc><lastmod>2026-12-15</lastmod></url>
+  <url><loc>https://kimuramassage.com/blog/</loc><lastmod>2026-08-28</lastmod></url>
+  <url><loc>https://kimuramassage.com/blog/can-i-claim-massage-therapy-on-taxes-in-canada</loc><lastmod>2026-08-28</lastmod></url>
+  <url><loc>https://kimuramassage.com/blog/deep-tissue-massage-guide</loc><lastmod>2026-08-28</lastmod></url>
+  <url><loc>https://kimuramassage.com/blog/deep-tissue-vs-swedish-massage</loc><lastmod>2025-04-15</lastmod></url>
+  <url><loc>https://kimuramassage.com/blog/do-i-need-a-doctor-referral-for-massage-in-ontario</loc><lastmod>2026-08-28</lastmod></url>
+  <url><loc>https://kimuramassage.com/blog/does-insurance-cover-rmt-massage-ontario</loc><lastmod>2025-05-01</lastmod></url>
+  <url><loc>https://kimuramassage.com/blog/how-often-should-you-get-a-massage</loc><lastmod>2026-12-15</lastmod></url>
+  <url><loc>https://kimuramassage.com/blog/is-deep-tissue-massage-supposed-to-hurt</loc><lastmod>2026-08-28</lastmod></url>
+  <url><loc>https://kimuramassage.com/blog/massage-for-bjj-recovery-in-brampton</loc><lastmod>2026-08-28</lastmod></url>
+  <url><loc>https://kimuramassage.com/blog/massage-for-runners-in-brampton</loc><lastmod>2026-08-28</lastmod></url>
+  <url><loc>https://kimuramassage.com/blog/massage-for-weightlifters-with-shoulder-tightness</loc><lastmod>2026-08-28</lastmod></url>
+  <url><loc>https://kimuramassage.com/blog/what-is-an-rmt-receipt</loc><lastmod>2026-08-28</lastmod></url>
+  <url><loc>https://kimuramassage.com/blog/what-to-expect-rmt-massage-brampton</loc><lastmod>2026-12-15</lastmod></url>
+  <url><loc>https://kimuramassage.com/blog/why-am-i-sore-after-massage</loc><lastmod>2026-08-28</lastmod></url>
 </urlset>
 `;
-};
 
 mkdirSync('blog', { recursive: true });
 for (const topic of topics) {

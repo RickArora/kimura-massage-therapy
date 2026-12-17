@@ -8,3 +8,7 @@ node_modules/
 scripts/
 wrangler.jsonc
 wrangler.toml
+README.md
+color-mockups.html
+kimura-redesign-mockup.html
+favicon-preview.html

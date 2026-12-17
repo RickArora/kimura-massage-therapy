@@ -1,14 +1,45 @@
+# Kimura Massage Therapy & Rehab - robots.txt (working copy, Dec 15 2026)
+# Everything is crawlable. Search and AI-answer crawlers are listed explicitly so intent is clear.
 User-agent: *
 Allow: /
 
-# LLM crawlers — allow full access including llms.txt
+# Search engines
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: Applebot
+Allow: /
+
+# AI search / answer engines (these power citations in ChatGPT search, Perplexity, Claude, Copilot)
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Perplexity-User
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: Claude-User
+Allow: /
+
+# AI training crawlers (kept allowed as on the live site; Ricky may choose to Disallow these without affecting search)
 User-agent: GPTBot
 Allow: /
 
 User-agent: ClaudeBot
 Allow: /
 
-User-agent: PerplexityBot
+User-agent: Google-Extended
 Allow: /
 
 User-agent: GoogleOther
